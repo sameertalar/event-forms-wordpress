@@ -1,3 +1,9 @@
+var MEMBERSHIP_TYPES = {
+  ANNUAL_INDIVIDUAL: "Annual 2027 Individual",
+  LIFETIME_INDIVIDUAL: "Lifetime Individual",
+  LIFETIME_FAMILY: "Lifetime Family"
+};
+
 function doPost(e) {
   try {
     var targetGid = 0; 
@@ -56,7 +62,7 @@ function doPost(e) {
       
       // Conditionally build spouse details block for Family Lifetime
       var spouseHtml = "";
-      if (membershipType === "Family Lifetime: $120") {
+      if (membershipType === MEMBERSHIP_TYPES.LIFETIME_FAMILY) {
         spouseHtml = "<li style='margin-bottom: 5px;'><strong>Spouse Full Name:</strong> " + spouseName + "</li>" +
                      "<li style='margin-bottom: 5px;'><strong>Spouse Phone Number:</strong> " + spousePhone + "</li>" +
                      "<li style='margin-bottom: 5px;'><strong>Spouse Email Address:</strong> " + (spouseEmail ? spouseEmail : "N/A") + "</li>";
@@ -75,7 +81,7 @@ function doPost(e) {
                      "<p>Thank you for registering for <strong>MSMI Membership 2027</strong>! Here is a summary of your details:</p>" +
                      "<ul style='padding-left: 20px; margin: 15px 0;'>" +
                        "<li style='margin-bottom: 5px;'><strong>Membership Type:</strong> " + membershipType + "</li>" +
-                       "<li style='margin-bottom: 5px;'><strong>Full Name:</strong> " + fullName + "</li>" +
+                       "<li style='margin-bottom: 5px;'><strong>Primary Member:</strong> " + fullName + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Phone Number:</strong> " + phone + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Email Address:</strong> " + email + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Home Address:</strong> " + homeAddress + "</li>" +

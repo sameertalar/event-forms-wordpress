@@ -79,7 +79,7 @@
 <!-- Form Container Wrapper -->
 <div id="formContainer" class="container-sm bg-white rounded-3 shadow-sm  mx-auto" style="max-width: 560px; ">
     
-    <form action="https://script.google.com/macros/s/AKfycbxQz07PCOIPpX7HwhjV8yqdVE-Fow7q7Jwpvqu7InEwh3c7UXvwj8yVqBnxLE2tkQ36/exec" method="POST" id="membershipRegistrationForm" novalidate>
+    <form action="https://script.google.com/macros/s/AKfycby8Fge9hXo2sa4Dd_75JMjwqstBEn5nj3qITxskylRSKOja6n5ZQaZeSGG2nXsi5tuJ/exec" method="POST" id="membershipRegistrationForm" novalidate>
         <div class="mb-4">
             Please complete the membership form and make a payment to become a registered MSMI member.
         </div>
@@ -194,6 +194,12 @@
 </div>
 
 <script>
+const MEMBERSHIP_TYPES = {
+    ANNUAL_INDIVIDUAL: 'Annual 2027 Individual',
+    LIFETIME_INDIVIDUAL: 'Lifetime Individual',
+    LIFETIME_FAMILY: 'Lifetime Family'
+};
+
 // 1. Toggle Spouse Fields based on Membership Type selection
 function toggleFamilyFields() {
     const familyRadio = document.getElementById('familyLifetime');
@@ -259,7 +265,7 @@ document.getElementById('membershipRegistrationForm').addEventListener('submit',
         isValid = false;
     }
 
-    if (selectedMembership === 'Lifetime Family') {
+    if (selectedMembership === MEMBERSHIP_TYPES.LIFETIME_FAMILY) {
         const spouseName = document.getElementById('spouseName');
         const spousePhone = document.getElementById('spousePhone');
         const spouseEmail = document.getElementById('spouseEmail');
