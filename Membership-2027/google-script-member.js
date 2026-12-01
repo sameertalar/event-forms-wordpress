@@ -63,7 +63,12 @@ function doPost(e) {
     var spousePhone = data.spousePhone || "";
     var spouseEmail = data.spouseEmail || "";
     var emailTeam = data.emailTeam || "";
-    var memberId = generateMemberId(membershipType, fullName);
+    var primaryMemberId = generateMemberId(membershipType, fullName);
+    var spouseMemberId = "";
+
+    if (membershipType === MEMBERSHIP_TYPES.LIFETIME_FAMILY && String(spouseName).trim() !== "") {
+      spouseMemberId = generateMemberId(membershipType, spouseName);
+    }
     
     // Append fields to Sheet matching your column order
     var lastRow = sheet.getLastRow();
@@ -78,13 +83,15 @@ function doPost(e) {
       spousePhone,
       spouseEmail,
       paymentMode,
-      memberId
+      primaryMemberId,
+      spouseMemberId
     ];
 
     sheet.appendRow(rowValues);
     lastRow = sheet.getLastRow();
     sheet.getRange(lastRow, 10).setValue(paymentMode); // Column J
-    sheet.getRange(lastRow, 11).setValue(memberId); // Column K
+    sheet.getRange(lastRow, 11).setValue(primaryMemberId); // Column K
+    sheet.getRange(lastRow, 12).setValue(spouseMemberId); // Column L
     
     // Send HTML Confirmation Email with CC Configuration
     if (email !== "") {
@@ -94,8 +101,10 @@ function doPost(e) {
       var spouseHtml = "";
       if (membershipType === MEMBERSHIP_TYPES.LIFETIME_FAMILY) {
         spouseHtml = "<li style='margin-bottom: 5px;'><strong>Spouse Full Name:</strong> " + spouseName + "</li>" +
+                     "<li style='margin-bottom: 5px;'><strong>Spouse Member ID:</strong> " + spouseMemberId + "</li>" +
                      "<li style='margin-bottom: 5px;'><strong>Spouse Phone Number:</strong> " + spousePhone + "</li>" +
-                     "<li style='margin-bottom: 5px;'><strong>Spouse Email Address:</strong> " + (spouseEmail ? spouseEmail : "N/A") + "</li>";
+                     "<li style='margin-bottom: 5px;'><strong>Spouse Email Address:</strong> " + (spouseEmail ? spouseEmail : "N/A") + "</li>" ;
+                    
       }
 
       // Tailored payment instructions based on selected dropdown option
@@ -120,10 +129,11 @@ function doPost(e) {
       var htmlBody = "<div style='font-family: Arial, sans-serif; line-height: 1.6; font-size: 14px; color: #333333;'>" +
                      "<p>Hello " + fullName + ",</p>" +
                      "<p>Thank you for registering for <strong>MSMI Membership 2027</strong>! Here is a summary of your details:</p>" +
+                     "<h3 style='margin:15px 0 8px 0;'>Membership Type: " + membershipType + "</h3>" +
                      "<ul style='padding-left: 20px; margin: 15px 0;'>" +
-                       "<li style='margin-bottom: 5px;'><strong>Member ID:</strong> " + memberId + "</li>" +
-                       "<li style='margin-bottom: 5px;'><strong>Membership Type:</strong> " + membershipType + "</li>" +
+                      
                        "<li style='margin-bottom: 5px;'><strong>Primary Member:</strong> " + fullName + "</li>" +
+                        "<li style='margin-bottom: 5px;'><strong>Member ID:</strong> " + primaryMemberId + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Phone Number:</strong> " + phone + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Email Address:</strong> " + email + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Home Address:</strong> " + homeAddress + "</li>" +
