@@ -17,17 +17,8 @@ function generateMemberId(membershipType, fullName) {
     typeCode = "XX";
   }
 
-  var nameCode = String(fullName || "")
-    .replace(/[^A-Za-z]/g, "")
-    .toUpperCase()
-    .substring(0, 1);
-
-  if (nameCode.length < 1) {
-    nameCode = (nameCode + "XX").substring(0, 1);
-  }
-
-  var randomDigits = ("000" + Math.floor(Math.random() * 1000)).slice(-3);
-  return typeCode + "27" + nameCode + randomDigits;
+  var randomDigits = ("0000" + Math.floor(Math.random() * 10000)).slice(-4);
+  return typeCode + "27" + randomDigits;
 }
 
 function doPost(e) {
