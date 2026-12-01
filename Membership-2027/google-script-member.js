@@ -18,6 +18,7 @@ function doPost(e) {
       }
     }
     
+    
     if (!sheet) {
       return ContentService.createTextOutput(JSON.stringify({"result": "error", "error": "Tab with ID " + targetGid + " not found."}))
                            .setMimeType(ContentService.MimeType.JSON);
