@@ -23,11 +23,11 @@
     }
 </style>
 
-<div id="formContainer" class="container-sm bg-white rounded-3 shadow-sm mx-auto p-4" style="max-width: 560px;">
-    <form action="https://script.google.com/macros/s/REPLACE_WITH_WEB_APP_ID/exec" method="POST" id="sankrantRegistrationForm" novalidate>
+<div id="formContainer" class="container-sm bg-white rounded-3 shadow-sm mx-auto" style="max-width: 560px;">
+    <form action="https://script.google.com/macros/s/AKfycbzY75lnSaqx8IpWN42gfgEvOkAYcqBeJrrakwfae7WRs2snkHKMZ6733tSu5GBYN3Et/exec" method="POST" id="sankrantRegistrationForm" novalidate>
         <div class="mb-4">
-            कृपया सहभागी सदस्यांची माहिती भरा.
-            <span class="english-translation">Please provide the details of your participating family members.</span>
+            Please provide the details of your participating family members..
+        
         </div>
 
         <div class="mb-3">
@@ -36,7 +36,7 @@
                 <span class="english-translation">Contact Name</span>
             </label>
             <input class="form-control" type="text" id="contactName" name="contactName" required>
-            <div class="error-msg text-danger small mt-1" id="err-contactName" style="display: none;">कृपया संपर्क व्यक्तीचे नाव भरा. (Please enter the contact name.)</div>
+            <div class="error-msg text-danger small mt-1" id="err-contactName" style="display: none;">The contact name required.</div>
         </div>
 
         <div class="mb-3">
@@ -45,7 +45,7 @@
                 <span class="english-translation">Email Address</span>
             </label>
             <input class="form-control" type="email" id="email" name="email" required>
-            <div class="error-msg text-danger small mt-1" id="err-email" style="display: none;">कृपया योग्य ईमेल पत्ता भरा. (Please enter a valid email address.)</div>
+            <div class="error-msg text-danger small mt-1" id="err-email" style="display: none;">Please enter a valid email address.</div>
         </div>
 
         <div class="mb-4">
@@ -54,7 +54,7 @@
                 <span class="english-translation">Mobile Number</span>
             </label>
             <input class="form-control" type="tel" id="phone" name="phone" required>
-            <div class="error-msg text-danger small mt-1" id="err-phone" style="display: none;">कृपया मोबाईल नंबर भरा. (Please enter your mobile number.)</div>
+            <div class="error-msg text-danger small mt-1" id="err-phone" style="display: none;">Phone number required.</div>
         </div>
 
         <fieldset class="mb-4 p-3 border rounded-3">
@@ -68,7 +68,7 @@
                     महिलांची संख्या
                     <span class="english-translation">Women (for Haldi-Kumkum and gift planning)</span>
                 </label>
-                <input class="form-control" type="number" id="women" name="women" min="0" step="1" required>
+                <input class="form-control" type="number" id="women" name="women" min="0" step="1">
             </div>
 
             <div class="mb-3">
@@ -76,7 +76,7 @@
                     पुरुषांची संख्या
                     <span class="english-translation">Men</span>
                 </label>
-                <input class="form-control" type="number" id="men" name="men" min="0" step="1" required>
+                <input class="form-control" type="number" id="men" name="men" min="0" step="1">
             </div>
 
             <div>
@@ -84,13 +84,14 @@
                     मुलांची संख्या
                     <span class="english-translation">Children</span>
                 </label>
-                <input class="form-control" type="number" id="kids" name="kids" min="0" step="1" required>
+                <input class="form-control" type="number" id="kids" name="kids" min="0" step="1">
             </div>
+            <div class="error-msg text-danger small mt-2" id="err-participantCounts" style="display: none;">Please enter a count for women, men, or children.</div>
         </fieldset>
 
         <fieldset class="mb-4 p-3 border rounded-3">
             <legend class="float-none w-auto px-2 fs-5 fw-semibold">
-                तुमच्या घरातील मुलं बोरन्हाणमध्ये सहभागी होणार आहेत का?
+                तुमच्या घरातील मुलं बोरन्हाणमध्ये सहभागी होणार आहेत का? <span class="text-danger">*</span>
                 <span class="english-translation">Will any children in your household participate in Boranhana?</span>
             </legend>
 
@@ -109,14 +110,14 @@
                     <span class="english-translation">Names and ages of children participating in Boranhana</span>
                 </label>
                 <textarea class="form-control" id="borenahaanParticipants" name="borenahaanParticipants" rows="2"></textarea>
-                <div class="error-msg text-danger small mt-1" id="err-borenahaanParticipants" style="display: none;">कृपया सहभागी मुलांची नावे आणि वय भरा. (Please enter the participants' names and ages.)</div>
+                <div class="error-msg text-danger small mt-1" id="err-borenahaanParticipants" style="display: none;">Please enter the participants' names and ages.</div>
             </div>
         </fieldset>
 
         <input type="hidden" id="emailTeam" name="emailTeam" value="sameertalar@gmail.com">
 
         <div>
-            <button type="submit" class="btn btn-danger btn-lg fw-bold px-5 py-2">Submit</button>
+            <button type="submit" class="btn btn-danger btn-lg fw-bold px-5 py-2">Submit Registration</button>
         </div>
     </form>
 
@@ -164,6 +165,13 @@ sankrantForm.addEventListener('submit', function(e) {
     }
     if (!document.getElementById('phone').value.trim()) {
         document.getElementById('err-phone').style.display = 'block';
+        isValid = false;
+    }
+    const hasParticipantCount = ['women', 'men', 'kids'].some(function(id) {
+        return document.getElementById(id).value.trim() !== '';
+    });
+    if (!hasParticipantCount) {
+        document.getElementById('err-participantCounts').style.display = 'block';
         isValid = false;
     }
     if (!document.querySelector('input[name="borenahaan"]:checked')) {
