@@ -63,15 +63,9 @@ function doPost(e) {
     var spousePhone = data.spousePhone || "";
     var spouseEmail = data.spouseEmail || "";
     var emailTeam = data.emailTeam || "";
-    var primaryMemberId = generateMemberId(membershipType, fullName);
-    var spouseMemberId = "";
-
-    if (membershipType === MEMBERSHIP_TYPES.LIFETIME_FAMILY && String(spouseName).trim() !== "") {
-      spouseMemberId = generateMemberId(membershipType, spouseName);
-    }
+    var memberId = generateMemberId(membershipType, fullName);
     
     // Append fields to Sheet matching your column order
-    var lastRow = sheet.getLastRow();
     var rowValues = [
       timestamp,
       membershipType,
@@ -83,15 +77,13 @@ function doPost(e) {
       spousePhone,
       spouseEmail,
       paymentMode,
-      primaryMemberId,
-      spouseMemberId
+      memberId
     ];
 
     sheet.appendRow(rowValues);
-    lastRow = sheet.getLastRow();
+    var lastRow = sheet.getLastRow();
     sheet.getRange(lastRow, 10).setValue(paymentMode); // Column J
-    sheet.getRange(lastRow, 11).setValue(primaryMemberId); // Column K
-    sheet.getRange(lastRow, 12).setValue(spouseMemberId); // Column L
+    sheet.getRange(lastRow, 11).setValue(memberId); // Column K
     
     // Send HTML Confirmation Email with CC Configuration
     if (email !== "") {
@@ -101,7 +93,6 @@ function doPost(e) {
       var spouseHtml = "";
       if (membershipType === MEMBERSHIP_TYPES.LIFETIME_FAMILY) {
         spouseHtml = "<li style='margin-bottom: 5px;'><strong>Spouse Full Name:</strong> " + spouseName + "</li>" +
-                     "<li style='margin-bottom: 5px;'><strong>Spouse Member ID:</strong> " + spouseMemberId + "</li>" +
                      "<li style='margin-bottom: 5px;'><strong>Spouse Phone Number:</strong> " + spousePhone + "</li>" +
                      "<li style='margin-bottom: 5px;'><strong>Spouse Email Address:</strong> " + (spouseEmail ? spouseEmail : "N/A") + "</li>" ;
                     
@@ -133,7 +124,7 @@ function doPost(e) {
                      "<ul style='padding-left: 20px; margin: 15px 0;'>" +
                       
                        "<li style='margin-bottom: 5px;'><strong>Primary Member:</strong> " + fullName + "</li>" +
-                        "<li style='margin-bottom: 5px;'><strong>Member ID:</strong> " + primaryMemberId + "</li>" +
+                        "<li style='margin-bottom: 5px;'><strong>Member ID:</strong> " + memberId + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Phone Number:</strong> " + phone + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Email Address:</strong> " + email + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Home Address:</strong> " + homeAddress + "</li>" +
