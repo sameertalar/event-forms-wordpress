@@ -1,0 +1,218 @@
+<!-- Bootstrap 5.3 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+    #formContainer {
+        font-size: 1.2em;
+    }
+
+    #formContainer .form-control,
+    #formContainer .form-label,
+    #formContainer .form-check-label,
+    #formContainer .btn {
+        font-size: 1.2em;
+    }
+
+    .english-translation {
+        display: block;
+        color: #6c757d;
+        font-size: 0.78em;
+        font-weight: 400;
+    }
+</style>
+
+<div id="formContainer" class="container-sm bg-white rounded-3 shadow-sm mx-auto p-4" style="max-width: 560px;">
+    <form action="https://script.google.com/macros/s/REPLACE_WITH_WEB_APP_ID/exec" method="POST" id="sankrantRegistrationForm" novalidate>
+        <div class="mb-4">
+            कृपया सहभागी सदस्यांची माहिती भरा.
+            <span class="english-translation">Please provide the details of your participating family members.</span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="contactName">
+                संपर्क व्यक्तीचे नाव <span class="text-danger">*</span>
+                <span class="english-translation">Contact Name</span>
+            </label>
+            <input class="form-control" type="text" id="contactName" name="contactName" required>
+            <div class="error-msg text-danger small mt-1" id="err-contactName" style="display: none;">कृपया संपर्क व्यक्तीचे नाव भरा. (Please enter the contact name.)</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="email">
+                ईमेल <span class="text-danger">*</span>
+                <span class="english-translation">Email Address</span>
+            </label>
+            <input class="form-control" type="email" id="email" name="email" required>
+            <div class="error-msg text-danger small mt-1" id="err-email" style="display: none;">कृपया योग्य ईमेल पत्ता भरा. (Please enter a valid email address.)</div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-semibold" for="phone">
+                मोबाईल नंबर <span class="text-danger">*</span>
+                <span class="english-translation">Mobile Number</span>
+            </label>
+            <input class="form-control" type="tel" id="phone" name="phone" required>
+            <div class="error-msg text-danger small mt-1" id="err-phone" style="display: none;">कृपया मोबाईल नंबर भरा. (Please enter your mobile number.)</div>
+        </div>
+
+        <fieldset class="mb-4 p-3 border rounded-3">
+            <legend class="float-none w-auto px-2 fs-5 fw-bold">
+                एकूण सहभागी सदस्य
+                <span class="english-translation">Total Participating Members</span>
+            </legend>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold" for="women">
+                    महिलांची संख्या
+                    <span class="english-translation">Women (for Haldi-Kumkum and gift planning)</span>
+                </label>
+                <input class="form-control" type="number" id="women" name="women" min="0" step="1" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold" for="men">
+                    पुरुषांची संख्या
+                    <span class="english-translation">Men</span>
+                </label>
+                <input class="form-control" type="number" id="men" name="men" min="0" step="1" required>
+            </div>
+
+            <div>
+                <label class="form-label fw-semibold" for="kids">
+                    मुलांची संख्या
+                    <span class="english-translation">Children</span>
+                </label>
+                <input class="form-control" type="number" id="kids" name="kids" min="0" step="1" required>
+            </div>
+        </fieldset>
+
+        <fieldset class="mb-4 p-3 border rounded-3">
+            <legend class="float-none w-auto px-2 fs-5 fw-semibold">
+                तुमच्या घरातील मुलं बोरन्हाणमध्ये सहभागी होणार आहेत का?
+                <span class="english-translation">Will any children in your household participate in Boranhana?</span>
+            </legend>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" id="borenahaanYes" name="borenahaan" value="yes" required>
+                <label class="form-check-label" for="borenahaanYes">हो <span class="text-secondary small">(Yes)</span></label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" id="borenahaanNo" name="borenahaan" value="no" required>
+                <label class="form-check-label" for="borenahaanNo">नाही <span class="text-secondary small">(No)</span></label>
+            </div>
+
+            <div id="borenahaanParticipantsContainer" class="mt-3" style="display: none;">
+                <label class="form-label fw-semibold" for="borenahaanParticipants">
+                    बोरन्हाणमध्ये सहभागी मुलांची नावे आणि वय <span class="text-danger">*</span>
+                    <span class="english-translation">Names and ages of children participating in Boranhana</span>
+                </label>
+                <textarea class="form-control" id="borenahaanParticipants" name="borenahaanParticipants" rows="2"></textarea>
+                <div class="error-msg text-danger small mt-1" id="err-borenahaanParticipants" style="display: none;">कृपया सहभागी मुलांची नावे आणि वय भरा. (Please enter the participants' names and ages.)</div>
+            </div>
+        </fieldset>
+
+        <input type="hidden" id="emailTeam" name="emailTeam" value="sameertalar@gmail.com">
+
+        <div>
+            <button type="submit" class="btn btn-danger btn-lg fw-bold px-5 py-2">Submit</button>
+        </div>
+    </form>
+
+    <div id="formFeedback" class="fw-bold text-center mt-3" style="display: none; font-size: 16px; line-height: 1.6;"></div>
+</div>
+
+<script>
+const sankrantForm = document.getElementById('sankrantRegistrationForm');
+const borenahaanParticipantsContainer = document.getElementById('borenahaanParticipantsContainer');
+const borenahaanParticipants = document.getElementById('borenahaanParticipants');
+
+function toggleBorenahaanParticipants() {
+    const showParticipants = document.getElementById('borenahaanYes').checked;
+    borenahaanParticipantsContainer.style.display = showParticipants ? 'block' : 'none';
+    borenahaanParticipants.required = showParticipants;
+
+    if (!showParticipants) {
+        borenahaanParticipants.value = '';
+        document.getElementById('err-borenahaanParticipants').style.display = 'none';
+    }
+}
+
+document.querySelectorAll('input[name="borenahaan"]').forEach(function(input) {
+    input.addEventListener('change', toggleBorenahaanParticipants);
+});
+
+sankrantForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = this;
+    const feedback = document.getElementById('formFeedback');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let isValid = true;
+
+    document.querySelectorAll('.error-msg').forEach(function(error) {
+        error.style.display = 'none';
+    });
+
+    if (!document.getElementById('contactName').value.trim()) {
+        document.getElementById('err-contactName').style.display = 'block';
+        isValid = false;
+    }
+    if (!emailRegex.test(document.getElementById('email').value.trim())) {
+        document.getElementById('err-email').style.display = 'block';
+        isValid = false;
+    }
+    if (!document.getElementById('phone').value.trim()) {
+        document.getElementById('err-phone').style.display = 'block';
+        isValid = false;
+    }
+    if (!document.querySelector('input[name="borenahaan"]:checked')) {
+        isValid = false;
+    }
+    if (document.getElementById('borenahaanYes').checked && !borenahaanParticipants.value.trim()) {
+        document.getElementById('err-borenahaanParticipants').style.display = 'block';
+        isValid = false;
+    }
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        isValid = false;
+    }
+    if (!isValid) return;
+
+    feedback.style.color = '#333333';
+    feedback.innerText = 'Submitting your registration...';
+    feedback.style.display = 'block';
+    form.style.opacity = '0.4';
+    form.style.pointerEvents = 'none';
+
+    fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form)
+    })
+    .then(function(response) {
+        return response.json();
+    })
+    .then(function(data) {
+        if (data.result === 'success') {
+            form.style.display = 'none';
+            feedback.style.color = 'green';
+            const emailNotice = data.emailSent
+                ? 'A confirmation email has been sent.'
+                : 'Your registration was saved, but the confirmation email could not be sent.';
+            feedback.innerHTML = '<div class="rounded-3 border border-success-subtle bg-success-subtle p-4"><div class="display-6 mb-2" aria-hidden="true">✓</div><h4 class="fw-bold text-success mb-3">Registration Successful!</h4><p class="mb-0 text-dark">Your registration has been saved.</p><p class="mb-0 text-dark">' + emailNotice + '</p></div>';
+        } else {
+            form.style.opacity = '1';
+            form.style.pointerEvents = 'auto';
+            feedback.style.color = 'red';
+            feedback.innerText = data.error || 'There was an error saving your registration. Please try again.';
+        }
+    })
+    .catch(function() {
+        form.style.opacity = '1';
+        form.style.pointerEvents = 'auto';
+        feedback.style.color = 'red';
+        feedback.innerText = 'Submission failed. Please try again.';
+    });
+});
+</script>
