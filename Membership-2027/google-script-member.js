@@ -8,11 +8,11 @@ function generateMemberId(membershipType, fullName) {
   var typeCode = "";
 
   if (membershipType === MEMBERSHIP_TYPES.ANNUAL_INDIVIDUAL) {
-    typeCode = "AI";
+    typeCode = "IA";
   } else if (membershipType === MEMBERSHIP_TYPES.LIFETIME_INDIVIDUAL) {
-    typeCode = "LI";
+    typeCode = "IL";
   } else if (membershipType === MEMBERSHIP_TYPES.LIFETIME_FAMILY) {
-    typeCode = "FI";
+    typeCode = "FL";
   } else {
     typeCode = "XX";
   }
@@ -87,7 +87,7 @@ function doPost(e) {
     
     // Send HTML Confirmation Email with CC Configuration
     if (email !== "") {
-      var subject = "MSMI Membership 2027 Registration Confirmation";
+      var subject = "MSMI Membership 2027 Registration Confirmation - " + fullName;
       
       // Conditionally build spouse details block for Family Lifetime
       var spouseHtml = "";
@@ -101,9 +101,9 @@ function doPost(e) {
       // Tailored payment instructions based on selected dropdown option
       var paymentInstructions = "";
       if (paymentMode === "Zelle") {
-        paymentInstructions = "<div style='background-color:#FFF3B0;border:1px solid #FFD111;border-radius:6px;padding:12px 14px;margin:15px 0;'><p style='margin:0;'><strong style='color:#664D00;'>Payment Instructions (Zelle)</strong><br>Please send your payment via Zelle to <strong>msmi.indianapolis@gmail.com</strong>.</p></div>";
+        paymentInstructions = "<div style='background-color:#FFF3B0;border:1px solid #FFD111;border-radius:6px;padding:12px 14px;margin:15px 0;'><p style='margin:0;'><strong style='color:#664D00;'>Payment Instructions (Zelle)</strong><br>Please send your payment via Zelle to <strong>msmi.indianapolis@gmail.com</strong>.<br><br><strong>Important:</strong> Membership IDs are valid only upon payment confirmation. Payment must be completed within 24 hours of form submission.</p></div>";
       } else if (paymentMode === "Check") {
-        paymentInstructions = "<div style='background-color:#FFF3B0;border:1px solid #FFD111;border-radius:6px;padding:12px 14px;margin:15px 0;'><p style='margin:0;'><strong style='color:#664D00;'>Payment Instructions (Check)</strong><br>Please make your check payable to <strong>Maharashtra Sneha Mandal of Indiana</strong>.</p></div>";
+        paymentInstructions = "<div style='background-color:#FFF3B0;border:1px solid #FFD111;border-radius:6px;padding:12px 14px;margin:15px 0;'><p style='margin:0;'><strong style='color:#664D00;'>Payment Instructions (Check)</strong><br>Please make your check payable to <strong>Maharashtra Sneha Mandal of Indiana</strong>.<br><br><strong>Important:</strong> Membership IDs are valid only upon payment confirmation. Payment must be completed within 24 hours of form submission.</p></div>";
       }
 
       // Annual membership validity notice
