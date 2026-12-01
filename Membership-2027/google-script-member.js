@@ -4,6 +4,32 @@ var MEMBERSHIP_TYPES = {
   LIFETIME_FAMILY: "Lifetime Family"
 };
 
+function generateMemberId(membershipType, fullName) {
+  var typeCode = "";
+
+  if (membershipType === MEMBERSHIP_TYPES.ANNUAL_INDIVIDUAL) {
+    typeCode = "AI";
+  } else if (membershipType === MEMBERSHIP_TYPES.LIFETIME_INDIVIDUAL) {
+    typeCode = "LI";
+  } else if (membershipType === MEMBERSHIP_TYPES.LIFETIME_FAMILY) {
+    typeCode = "FI";
+  } else {
+    typeCode = "XX";
+  }
+
+  var nameCode = String(fullName || "")
+    .replace(/[^A-Za-z]/g, "")
+    .toUpperCase()
+    .substring(0, 2);
+
+  if (nameCode.length < 2) {
+    nameCode = (nameCode + "XX").substring(0, 2);
+  }
+
+  var randomDigits = ("0000" + Math.floor(Math.random() * 10000)).slice(-4);
+  return typeCode + "27" + nameCode + randomDigits;
+}
+
 function doPost(e) {
   try {
     var targetGid = 0; 
@@ -37,6 +63,7 @@ function doPost(e) {
     var spousePhone = data.spousePhone || "";
     var spouseEmail = data.spouseEmail || "";
     var emailTeam = data.emailTeam || "";
+    var memberId = generateMemberId(membershipType, fullName);
     
     // Append fields to Sheet matching your column order
     var lastRow = sheet.getLastRow();
@@ -50,12 +77,14 @@ function doPost(e) {
       spouseName,
       spousePhone,
       spouseEmail,
-      paymentMode
+      paymentMode,
+      memberId
     ];
 
     sheet.appendRow(rowValues);
     lastRow = sheet.getLastRow();
     sheet.getRange(lastRow, 10).setValue(paymentMode); // Column J
+    sheet.getRange(lastRow, 11).setValue(memberId); // Column K
     
     // Send HTML Confirmation Email with CC Configuration
     if (email !== "") {
@@ -77,10 +106,22 @@ function doPost(e) {
         paymentInstructions = "<div style='background-color:#FFF3B0;border:1px solid #FFD111;border-radius:6px;padding:12px 14px;margin:15px 0;'><p style='margin:0;'><strong style='color:#664D00;'>Payment Instructions (Check)</strong><br>Please make your check payable to <strong>Maharashtra Sneha Mandal of Indiana</strong>.</p></div>";
       }
 
-      var htmlBody = "<div style='font-family: Arial, sans-serif; font-size: 14px; color: #333333; line-height: 1.6;'>" +
+      // Annual membership validity notice
+      var annualMembershipNotice = "";
+      if (membershipType === MEMBERSHIP_TYPES.ANNUAL_INDIVIDUAL) {
+        annualMembershipNotice =
+          "<div style='background-color:#EAF4FF;border:1px solid #B6D5F2;border-radius:6px;padding:12px 14px;margin:15px 0;'>" +
+          "<p style='margin:0;'>All annual memberships purchased or renewed now will be valid for the full 2027 calendar year " +
+          "(Jan 1 – Dec 31, 2027), regardless of the payment date.</p>" +
+          "</div>";
+      }
+
+
+      var htmlBody = "<div style='font-family: Arial, sans-serif; line-height: 1.6; font-size: 14px; color: #333333;'>" +
                      "<p>Hello " + fullName + ",</p>" +
                      "<p>Thank you for registering for <strong>MSMI Membership 2027</strong>! Here is a summary of your details:</p>" +
                      "<ul style='padding-left: 20px; margin: 15px 0;'>" +
+                       "<li style='margin-bottom: 5px;'><strong>Member ID:</strong> " + memberId + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Membership Type:</strong> " + membershipType + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Primary Member:</strong> " + fullName + "</li>" +
                        "<li style='margin-bottom: 5px;'><strong>Phone Number:</strong> " + phone + "</li>" +
@@ -89,6 +130,7 @@ function doPost(e) {
                        spouseHtml +
                        "<li style='margin-bottom: 5px;'><strong>Payment Method:</strong> " + paymentMode + "</li>" +
                      "</ul>" +
+                      annualMembershipNotice +
                      paymentInstructions +
                      "<p>If you have any questions, please reply to this email or contact us at <a href='mailto:msmi.indianapolis@gmail.com'>msmi.indianapolis@gmail.com</a>.</p>" +
                      "<p>Regards,<br>" +
