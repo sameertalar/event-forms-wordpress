@@ -21,13 +21,23 @@
         font-size: 0.78em;
         font-weight: 400;
     }
+
+    .event-notice {
+        background: linear-gradient(120deg, #E58422 0%, #FFD111 100%);
+        color: #000000;
+        border: 1px solid rgba(99, 72, 45, 0.2);
+    }
 </style>
 
 <div id="formContainer" class="container-sm bg-white rounded-3 shadow-sm mx-auto" style="max-width: 560px;">
     <form action="https://script.google.com/macros/s/AKfycbzY75lnSaqx8IpWN42gfgEvOkAYcqBeJrrakwfae7WRs2snkHKMZ6733tSu5GBYN3Et/exec" method="POST" id="sankrantRegistrationForm" novalidate>
+        <div class="event-notice rounded-3 p-3 mb-4 fw-semibold" role="note">
+            हा कार्यक्रम महिला आणि मुलांसाठी आहे.
+            <span class="english-translation">This event is for ladies and children.</span>
+        </div>
+
         <div class="mb-4">
-            Please provide the details of your participating family members..
-        
+            Please provide the details of your participating members.
         </div>
 
         <div class="mb-3">
@@ -71,14 +81,6 @@
                 <input class="form-control" type="number" id="women" name="women" min="0" step="1">
             </div>
 
-            <div class="mb-3">
-                <label class="form-label fw-semibold" for="men">
-                    पुरुषांची संख्या
-                    <span class="english-translation">Men</span>
-                </label>
-                <input class="form-control" type="number" id="men" name="men" min="0" step="1">
-            </div>
-
             <div>
                 <label class="form-label fw-semibold" for="kids">
                     मुलांची संख्या
@@ -86,7 +88,7 @@
                 </label>
                 <input class="form-control" type="number" id="kids" name="kids" min="0" step="1">
             </div>
-            <div class="error-msg text-danger small mt-2" id="err-participantCounts" style="display: none;">Please enter a count for women, men, or children.</div>
+            <div class="error-msg text-danger small mt-2" id="err-participantCounts" style="display: none;">Please enter a count for women or children.</div>
         </fieldset>
 
         <fieldset class="mb-4 p-3 border rounded-3">
@@ -172,7 +174,7 @@ sankrantForm.addEventListener('submit', function(e) {
         document.getElementById('err-phone').style.display = 'block';
         isValid = false;
     }
-    const hasParticipantCount = ['women', 'men', 'kids'].some(function(id) {
+    const hasParticipantCount = ['women', 'kids'].some(function(id) {
         return document.getElementById(id).value.trim() !== '';
     });
     if (!hasParticipantCount) {

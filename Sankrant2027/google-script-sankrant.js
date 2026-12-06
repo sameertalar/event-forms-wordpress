@@ -9,7 +9,6 @@ function doPost(e) {
     var email = String(data.email || "").trim();
     var phone = String(data.phone || "").trim();
     var women = data.women;
-    var men = data.men;
     var kids = data.kids;
     var borenahaan = String(data.borenahaan || "").trim().toLowerCase();
     var borenahaanParticipants = String(data.borenahaanParticipants || "").trim();
@@ -25,18 +24,27 @@ function doPost(e) {
     }
 
     var sheet = sheets[0];
+    var headers = [
+      "Timestamp",
+      "Contact Name",
+      "Email Address",
+      "Phone Number",
+      "Women#",
+      "Kids#",
+      "borenahaan?",
+      "Borenahaan Participants"
+    ];
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow([
-        "Timestamp",
-        "Contact Name",
-        "Email Address",
-        "Phone Number",
-        "Women#",
-        "Men#",
-        "Kids#",
-        "borenahaan?",
-        "Borenahaan Participants"
-      ]);
+      sheet.appendRow(headers);
+    } else {
+      var currentHeaders = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+      var menColumnIndex = currentHeaders.indexOf("Men#");
+      if (menColumnIndex >= 0) {
+        sheet.deleteColumn(menColumnIndex + 1);
+      }
+      if (String(currentHeaders[0] || "").trim() === "Timestamp") {
+        sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+      }
     }
 
     sheet.appendRow([
@@ -45,7 +53,6 @@ function doPost(e) {
       email,
       phone,
       women,
-      men,
       kids,
       borenahaan,
       borenahaanParticipants
@@ -58,7 +65,7 @@ function doPost(e) {
         to: email,
         subject: "Sankrant 2027 Registration Confirmation - " + contactName,
         body: "Thank you for registering for Sankrant 2027. Your registration has been saved.",
-        htmlBody: buildConfirmationEmail(contactName, phone, women, men, kids, borenahaan, borenahaanParticipants)
+        htmlBody: buildConfirmationEmail(contactName, phone, women, kids, borenahaan, borenahaanParticipants)
       };
       var emailTeam = String(data.emailTeam || "").trim();
       if (emailTeam) {
@@ -80,7 +87,7 @@ function doPost(e) {
   }
 }
 
-function buildConfirmationEmail(contactName, phone, women, men, kids, borenahaan, participants) {
+function buildConfirmationEmail(contactName, phone, women, kids, borenahaan, participants) {
   var participationDetails = borenahaan === "yes"
     ? "<li><strong>Boranhana participants:</strong> " + escapeHtml(participants) + "</li>"
     : "<li><strong>Boranhana participation:</strong> No</li>";
@@ -93,7 +100,6 @@ function buildConfirmationEmail(contactName, phone, women, men, kids, borenahaan
     "<li><strong>Number of Participants:</strong>" +
     "<ul>" +
     "<li><strong>Women:</strong> " + women + "</li>" +
-    "<li><strong>Men:</strong> " + men + "</li>" +
     "<li><strong>Children:</strong> " + kids + "</li>" +
     "</ul>" +
     "</li>" +
@@ -117,6 +123,14 @@ function buildConfirmationEmail(contactName, phone, women, men, kids, borenahaan
     "</ul>" +
     "<p>Regards,<br><span style='font-style:italic;color:#555;'>MSMI Committee</span></p>" +
     "<p style='margin-top:24px;padding:14px;background-color:#FFF3B0;border:1px solid #FFD111;border-radius:8px;text-align:center;color:#B23B00;font-size:18px;font-weight:bold;'>तिळगुळ घ्या, गोड गोड बोला!</p>" +
+    "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='max-width:600px;margin:16px auto 0 auto;font-family:Arial,Helvetica,sans-serif;border-collapse:separate;border-spacing:0;'>" +
+    "<tr><td style='background-color:#5c1926;color:#ffd166;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;padding:8px 20px;border-radius:6px 6px 0 0;border-bottom:3px solid #d97706;'>✨ Partner With MSMI</td></tr>" +
+    "<tr><td style='background-color:#fff8f0;border:1px solid #f2c99b;border-top:none;border-radius:0 0 6px 6px;padding:18px 20px;'>" +
+    "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0'>" +
+    "<tr><td style='font-size:17px;font-weight:bold;color:#5c1926;padding-bottom:6px;'>Promote Your Business with MSMI!</td></tr>" +
+    "<tr><td style='font-size:14px;line-height:1.5;color:#333333;padding-bottom:12px;'>MSMI is actively welcoming new sponsors and business partners for our upcoming events.</td></tr>" +
+    "<tr><td style='font-size:14px;font-weight:bold;'><a href='mailto:msmi.indianapolis@gmail.com?subject=MSMI%20Sponsorship%20Inquiry' style='color:#b45309;text-decoration:underline;'>Contact us at msmi.indianapolis@gmail.com &rarr;</a></td></tr>" +
+    "</table></td></tr></table>" +
     "</div>";
 }
 
