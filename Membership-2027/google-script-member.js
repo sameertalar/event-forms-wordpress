@@ -152,6 +152,23 @@ function doPost(e) {
                      "<p>If you have any questions, please reply to this email or contact us at <a href='mailto:msmi.indianapolis@gmail.com'>msmi.indianapolis@gmail.com</a>.</p>" +
                      "<p>Regards,<br>" +
                      "<span style='font-style: italic; color: #555555;'>MSMI Committee 2027</span></p>" +
+                     "<div style='margin:16px 0;text-align:center;'>" +
+                     "<p style='margin:0 0 8px;font-weight:bold;'>Gold Sponsor</p>" +
+                     "<img src='https://msmionline.org/wp-content/uploads/2026/10/Fusion2026-768x768.jpg' alt='Gold Sponsor' width='120' style='display:block;width:120px;height:auto;margin:0 auto;border:0;' />" +
+                     "</div>" +
+                     "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='max-width:600px;margin:16px auto 0 auto;font-family:Arial,Helvetica,sans-serif;border-collapse:separate;border-spacing:0;'>" +
+                     "<tr><td style='background-color:#5c1926;color:#ffd166;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;padding:8px 20px;border-radius:6px 6px 0 0;border-bottom:3px solid #d97706;'>✨ Partner With MSMI</td></tr>" +
+                     "<tr><td style='background-color:#fff8f0;border:1px solid #f2c99b;border-top:none;border-radius:0 0 6px 6px;padding:18px 20px;'>" +
+                     "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0'>" +
+                     "<tr><td style='font-size:17px;font-weight:bold;color:#5c1926;padding-bottom:6px;'>Promote Your Business with MSMI!</td></tr>" +
+                     "<tr><td style='font-size:14px;line-height:1.5;color:#333333;padding-bottom:12px;'>MSMI is actively welcoming new sponsors and business partners for our upcoming events.</td></tr>" +
+                     "<tr><td style='font-size:14px;line-height:1.5;color:#333333;padding-bottom:6px;'>For sponsorship inquiries, contact either:</td></tr>" +
+                     "<tr><td style='font-size:14px;line-height:1.5;color:#333333;'>" +
+                     "<ul style='margin:0;padding-left:20px;'>" +
+                     "<li><a href='mailto:msmi.indianapolis@gmail.com?subject=MSMI%20Sponsorship%20Inquiry' style='color:#b45309;font-weight:bold;text-decoration:underline;'>msmi.indianapolis@gmail.com</a></li>" +
+                     "<li><strong>Monica Ghag</strong> - <a href='tel:+14069169298' style='color:#b45309;font-weight:bold;text-decoration:underline;'>(406) 916-9298</a></li>" +
+                     "</ul></td></tr>" +
+                     "</table></td></tr></table>" +
                    "</div>";
                       
       // Send email to the member, CC the spouse when provided, and BCC committee members
@@ -232,4 +249,10 @@ function verifyTurnstileToken(token, expectedAction) {
     verification.hostname === "msmionline.org"
     ? { success: true, error: "" }
     : { success: false, error: "CAPTCHA verification failed. Please refresh the page and try again." };
+}
+
+
+
+function authorizeUrlFetch() {
+  UrlFetchApp.fetch("https://www.google.com");
 }
