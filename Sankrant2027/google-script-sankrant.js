@@ -1,3 +1,7 @@
+var EVENT_DATE_TIME = "Sat 16th January 2027, 2-5 pm";
+var EVENT_VENUE = "Hamilton East Public Library - Fishers";
+var EVENT_ADDRESS = "5 Municipal Dr, Fishers, IN 46038";
+
 function doPost(e) {
   try {
     if (!e || !e.parameter) {
@@ -92,7 +96,7 @@ function doPost(e) {
       var emailOptions = {
         to: email,
         subject: "Sankrant 2027 Registration Confirmation - " + contactName.replace(/[\r\n]/g, " "),
-        body: "Thank you for registering for Sankrant 2027. Your registration has been saved.",
+        body: buildConfirmationTextEmail(contactName, phone, women, kids, borenahaan, borenahaanParticipants),
         htmlBody: buildConfirmationEmail(contactName, phone, women, kids, borenahaan, borenahaanParticipants)
       };
       if (emailTeam) {
@@ -114,6 +118,27 @@ function doPost(e) {
   }
 }
 
+function buildConfirmationTextEmail(contactName, phone, women, kids, borenahaan, participants) {
+  var participationDetails = borenahaan === "yes"
+    ? "Boranhana participants: " + participants
+    : "Boranhana participation: No";
+
+  return "Hello " + contactName + ",\n\n" +
+    "Thank you for registering for Sankrant 2027. Your details have been saved.\n\n" +
+    "Date & Time: " + EVENT_DATE_TIME + "\n" +
+    "Venue: " + EVENT_VENUE + "\n" +
+    EVENT_ADDRESS + "\n\n" +
+    "Registration details:\n" +
+    "Women: " + women + "\n" +
+    "Children: " + kids + "\n" +
+    "Phone Number: " + phone + "\n" +
+    participationDetails + "\n\n" +
+    " While the ladies and kids enjoy the celebrations,accompanying dads are welcome to relax and socialize in the East Meeting Room during the event.\n\n" +
+    "Sponsor inquiries: msmi.indianapolis@gmail.com\n" +
+    "Monica Ghag: (406) 916-9298\n\n" +
+    "Regards,\nMSMI Committee";
+}
+
 function buildConfirmationEmail(contactName, phone, women, kids, borenahaan, participants) {
   var participationDetails = borenahaan === "yes"
     ? "<li><strong>Boranhana participants:</strong> " + escapeHtml(participants) + "</li>"
@@ -123,6 +148,9 @@ function buildConfirmationEmail(contactName, phone, women, kids, borenahaan, par
     "<p>Hello " + escapeHtml(contactName) + ",</p>" +
     "<p>Thank you for registering for Sankrant 2027. Your details have been saved.</p>" +
     "<p>We are excited to celebrate Makar Sankranti with you!</p>" +
+    "<p><strong>Date &amp; Time:</strong> " + EVENT_DATE_TIME + "<br>" +
+    "<strong>Venue:</strong> " + EVENT_VENUE + "<br>" +
+    EVENT_ADDRESS + "</p>" +
     "<ul>" +
     "<li><strong>Number of Participants:</strong>" +
     "<ul>" +
@@ -133,6 +161,7 @@ function buildConfirmationEmail(contactName, phone, women, kids, borenahaan, par
     "<li><strong>Phone Number:</strong> " + escapeHtml(phone) + "</li>" +
     participationDetails +
     "</ul>" +
+    "<p> While the ladies and kids enjoy the celebrations,  <strong>accompanying dads</strong> are welcome to relax and socialize in the East Meeting Room during the event.</p>" +
     "<div style='margin:24px 0;padding:14px;background-color:#FFF5E6;border:2px solid #E58422;border-top:6px solid #CC0000;border-radius:12px;text-align:center;'>" +
     "<p style='margin:0 0 12px;color:#7A0000;font-weight:bold;text-transform:uppercase;'>Support Our Celebration</p>" +
     "<p style='margin:0 0 14px;text-align:left;'>Our Makar Sankranti celebration is free and open to everyone! To help cover the costs of festive food, <em>vaan</em>, traditional activities, and event arrangements, we warmly welcome voluntary contributions. Every contribution, big or small, helps us make this celebration special for our community. You can contribute via Zelle at <strong style='color:#CC0000;'>msmi.indianapolis@gmail.com</strong>—thank you for your generosity and continued support! 🙏</p>" +
@@ -156,7 +185,8 @@ function buildConfirmationEmail(contactName, phone, women, kids, borenahaan, par
     "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0'>" +
     "<tr><td style='font-size:17px;font-weight:bold;color:#5c1926;padding-bottom:6px;'>Promote Your Business with MSMI!</td></tr>" +
     "<tr><td style='font-size:14px;line-height:1.5;color:#333333;padding-bottom:12px;'>MSMI is actively welcoming new sponsors and business partners for our upcoming events.</td></tr>" +
-    "<tr><td style='font-size:14px;font-weight:bold;'><a href='mailto:msmi.indianapolis@gmail.com?subject=MSMI%20Sponsorship%20Inquiry' style='color:#b45309;text-decoration:underline;'>Contact us at msmi.indianapolis@gmail.com &rarr;</a></td></tr>" +
+    "<tr><td style='font-size:14px;line-height:22px;'><span style='color:#b45309;'>&#9993;</span> <a href='mailto:msmi.indianapolis@gmail.com?subject=MSMI%20Sponsorship%20Inquiry' style='color:#b45309;font-weight:bold;text-decoration:underline;'>Contact us at msmi.indianapolis@gmail.com</a></td></tr>" +
+    "<tr><td style='font-size:14px;line-height:22px;'><span style='color:#b45309;'>&#9742;</span> <strong>Monica Ghag</strong> - <a href='tel:+14069169298' style='color:#b45309;font-weight:bold;text-decoration:underline;'>(406) 916-9298</a></td></tr>" +
     "</table></td></tr></table>" +
     "</div>";
 }
