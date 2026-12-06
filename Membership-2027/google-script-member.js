@@ -23,6 +23,11 @@ function generateMemberId(membershipType, fullName) {
 
 function doPost(e) {
   try {
+    if (!e || !e.parameter) {
+      return ContentService.createTextOutput(JSON.stringify({"result": "error", "error": "No form data was submitted."}))
+                           .setMimeType(ContentService.MimeType.JSON);
+    }
+
     var targetGid = 0; 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheets = ss.getSheets();
@@ -44,16 +49,36 @@ function doPost(e) {
     var data = e.parameter;
     
     var timestamp = new Date();
-    var membershipType = data.membershipType || "";
-    var fullName = data.fullName || "";
-    var phone = data.phone || "";
-    var email = data.email || "";
-    var homeAddress = data.homeAddress || "";
+    var membershipType = String(data.membershipType || "").trim();
+    var fullName = String(data.fullName || "").trim();
+    var phone = String(data.phone || "").trim();
+    var email = String(data.email || "").trim();
+    var homeAddress = String(data.homeAddress || "").trim();
     var paymentMode = String(data.paymentMode || "").trim();
-    var spouseName = data.spouseName || "";
-    var spousePhone = data.spousePhone || "";
-    var spouseEmail = data.spouseEmail || "";
-    var emailTeam = data.emailTeam || "";
+    var spouseName = String(data.spouseName || "").trim();
+    var spousePhone = String(data.spousePhone || "").trim();
+    var spouseEmail = String(data.spouseEmail || "").trim();
+    var emailTeam = String(data.emailTeam || "").trim();
+    var isFamilyMembership = membershipType === MEMBERSHIP_TYPES.LIFETIME_FAMILY;
+
+    if ([MEMBERSHIP_TYPES.ANNUAL_INDIVIDUAL, MEMBERSHIP_TYPES.LIFETIME_INDIVIDUAL, MEMBERSHIP_TYPES.LIFETIME_FAMILY].indexOf(membershipType) === -1 ||
+        (paymentMode !== "Zelle" && paymentMode !== "Check") ||
+        !isValidEmail(email) ||
+        !isSafeFormText(fullName, 100) ||
+        !isValidPhone(phone) ||
+        !isSafeFormText(homeAddress, 300) ||
+        (isFamilyMembership && (!isSafeFormText(spouseName, 100) || !isValidPhone(spousePhone))) ||
+        (spouseEmail && !isValidEmail(spouseEmail))) {
+      return ContentService.createTextOutput(JSON.stringify({"result": "error", "error": "Please check your form details and try again."}))
+                           .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var captchaResult = verifyTurnstileToken(String(data["cf-turnstile-response"] || "").trim(), "membership-signup");
+    if (!captchaResult.success) {
+      return ContentService.createTextOutput(JSON.stringify({"result": "error", "error": captchaResult.error}))
+                           .setMimeType(ContentService.MimeType.JSON);
+    }
+
     var memberId = generateMemberId(membershipType, fullName);
     
     // Append fields to Sheet matching your column order
@@ -82,10 +107,10 @@ function doPost(e) {
       
       // Conditionally build spouse details block for Family Lifetime
       var spouseHtml = "";
-      if (membershipType === MEMBERSHIP_TYPES.LIFETIME_FAMILY) {
-        spouseHtml = "<li style='margin-bottom: 5px;'><strong>Spouse Full Name:</strong> " + spouseName + "</li>" +
-                     "<li style='margin-bottom: 5px;'><strong>Spouse Phone Number:</strong> " + spousePhone + "</li>" +
-                     "<li style='margin-bottom: 5px;'><strong>Spouse Email Address:</strong> " + (spouseEmail ? spouseEmail : "N/A") + "</li>" ;
+      if (isFamilyMembership) {
+        spouseHtml = "<li style='margin-bottom: 5px;'><strong>Spouse Full Name:</strong> " + escapeHtml(spouseName) + "</li>" +
+                     "<li style='margin-bottom: 5px;'><strong>Spouse Phone Number:</strong> " + escapeHtml(spousePhone) + "</li>" +
+                     "<li style='margin-bottom: 5px;'><strong>Spouse Email Address:</strong> " + (spouseEmail ? escapeHtml(spouseEmail) : "N/A") + "</li>" ;
                     
       }
 
@@ -109,18 +134,18 @@ function doPost(e) {
 
 
       var htmlBody = "<div style='font-family: Arial, sans-serif; line-height: 1.6; font-size: 14px; color: #333333;'>" +
-                     "<p>Hello " + fullName + ",</p>" +
+                     "<p>Hello " + escapeHtml(fullName) + ",</p>" +
                      "<p>Thank you for registering for <strong>MSMI Membership 2027</strong>! Here is a summary of your details:</p>" +
-                     "<h3 style='margin:15px 0 8px 0;'>Membership Type: " + membershipType + "</h3>" +
+                     "<h3 style='margin:15px 0 8px 0;'>Membership Type: " + escapeHtml(membershipType) + "</h3>" +
                      "<ul style='padding-left: 20px; margin: 15px 0;'>" +
                       
-                       "<li style='margin-bottom: 5px;'><strong>Primary Member:</strong> " + fullName + "</li>" +
-                        "<li style='margin-bottom: 5px;'><strong>Member ID:</strong> " + memberId + "</li>" +
-                       "<li style='margin-bottom: 5px;'><strong>Phone Number:</strong> " + phone + "</li>" +
-                       "<li style='margin-bottom: 5px;'><strong>Email Address:</strong> " + email + "</li>" +
-                       "<li style='margin-bottom: 5px;'><strong>Home Address:</strong> " + homeAddress + "</li>" +
+                       "<li style='margin-bottom: 5px;'><strong>Primary Member:</strong> " + escapeHtml(fullName) + "</li>" +
+                        "<li style='margin-bottom: 5px;'><strong>Member ID:</strong> " + escapeHtml(memberId) + "</li>" +
+                       "<li style='margin-bottom: 5px;'><strong>Phone Number:</strong> " + escapeHtml(phone) + "</li>" +
+                       "<li style='margin-bottom: 5px;'><strong>Email Address:</strong> " + escapeHtml(email) + "</li>" +
+                       "<li style='margin-bottom: 5px;'><strong>Home Address:</strong> " + escapeHtml(homeAddress) + "</li>" +
                        spouseHtml +
-                       "<li style='margin-bottom: 5px;'><strong>Payment Method:</strong> " + paymentMode + "</li>" +
+                       "<li style='margin-bottom: 5px;'><strong>Payment Method:</strong> " + escapeHtml(paymentMode) + "</li>" +
                      "</ul>" +
                       annualMembershipNotice +
                      paymentInstructions +
@@ -151,4 +176,60 @@ function doPost(e) {
     return ContentService.createTextOutput(JSON.stringify({"result": "error", "error": error.toString()}))
                          .setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+function isValidEmail(value) {
+  return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function isValidPhone(value) {
+  return value.length <= 40 &&
+    /^[+\d().\-\s]+$/.test(value) &&
+    value.replace(/\D/g, "").length >= 7;
+}
+
+function isSafeFormText(value, maxLength) {
+  return value.length > 0 &&
+    value.length <= maxLength &&
+    !/[<>]/.test(value) &&
+    !/https?:\/\/|www\./i.test(value) &&
+    !/[\r\n]/.test(value);
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function verifyTurnstileToken(token, expectedAction) {
+  var secret = PropertiesService.getScriptProperties().getProperty("TURNSTILE_SECRET_KEY");
+  if (!secret) {
+    return { success: false, error: "CAPTCHA verification is not configured. Please contact the MSMI Committee." };
+  }
+  if (!token || token.length > 2048) {
+    return { success: false, error: "Please complete the CAPTCHA and try again." };
+  }
+
+  var response = UrlFetchApp.fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "post",
+    payload: {
+      secret: secret,
+      response: token
+    },
+    muteHttpExceptions: true
+  });
+  if (response.getResponseCode() !== 200) {
+    return { success: false, error: "CAPTCHA verification failed. Please try again." };
+  }
+
+  var verification = JSON.parse(response.getContentText());
+  return verification.success === true &&
+    verification.action === expectedAction &&
+    verification.hostname === "msmionline.org"
+    ? { success: true, error: "" }
+    : { success: false, error: "CAPTCHA verification failed. Please refresh the page and try again." };
 }

@@ -7,11 +7,39 @@ function doPost(e) {
     var data = e.parameter;
     var contactName = String(data.contactName || "").trim();
     var email = String(data.email || "").trim();
+    var emailTeam = String(data.emailTeam || "").trim();
     var phone = String(data.phone || "").trim();
     var women = data.women;
     var kids = data.kids;
     var borenahaan = String(data.borenahaan || "").trim().toLowerCase();
     var borenahaanParticipants = String(data.borenahaanParticipants || "").trim();
+    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var hasParticipantCount = (women === "" || /^\d{1,3}$/.test(String(women))) &&
+      (kids === "" || /^\d{1,3}$/.test(String(kids))) &&
+      (String(women || "").trim() !== "" || String(kids || "").trim() !== "");
+
+    if (!contactName ||
+        contactName.length > 100 ||
+        /[<>]/.test(contactName) ||
+        /https?:\/\/|www\./i.test(contactName) ||
+        /[\r\n]/.test(contactName) ||
+        !emailRegex.test(email) ||
+        email.length > 254 ||
+        !/^[+\d().\-\s]{7,40}$/.test(phone) ||
+        phone.replace(/\D/g, "").length < 7 ||
+        !hasParticipantCount ||
+        (borenahaan !== "yes" && borenahaan !== "no") ||
+        (borenahaan === "yes" && (!borenahaanParticipants ||
+          borenahaanParticipants.length > 500 ||
+          /[<>]/.test(borenahaanParticipants) ||
+          /https?:\/\/|www\./i.test(borenahaanParticipants)))) {
+      return jsonResponse({ result: "error", error: "Please check your form details and try again." });
+    }
+
+    var captchaResult = verifyTurnstileToken(String(data["cf-turnstile-response"] || "").trim(), "sankrant-registration");
+    if (!captchaResult.success) {
+      return jsonResponse({ result: "error", error: captchaResult.error });
+    }
 
     if (borenahaan === "no") {
       borenahaanParticipants = "";
@@ -63,11 +91,10 @@ function doPost(e) {
     try {
       var emailOptions = {
         to: email,
-        subject: "Sankrant 2027 Registration Confirmation - " + contactName,
+        subject: "Sankrant 2027 Registration Confirmation - " + contactName.replace(/[\r\n]/g, " "),
         body: "Thank you for registering for Sankrant 2027. Your registration has been saved.",
         htmlBody: buildConfirmationEmail(contactName, phone, women, kids, borenahaan, borenahaanParticipants)
       };
-      var emailTeam = String(data.emailTeam || "").trim();
       if (emailTeam) {
         emailOptions.bcc = emailTeam;
       }
@@ -146,4 +173,33 @@ function escapeHtml(value) {
 function jsonResponse(payload) {
   return ContentService.createTextOutput(JSON.stringify(payload))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function verifyTurnstileToken(token, expectedAction) {
+  var secret = PropertiesService.getScriptProperties().getProperty("TURNSTILE_SECRET_KEY");
+  if (!secret) {
+    return { success: false, error: "CAPTCHA verification is not configured. Please contact the MSMI Committee." };
+  }
+  if (!token || token.length > 2048) {
+    return { success: false, error: "Please complete the CAPTCHA and try again." };
+  }
+
+  var response = UrlFetchApp.fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "post",
+    payload: {
+      secret: secret,
+      response: token
+    },
+    muteHttpExceptions: true
+  });
+  if (response.getResponseCode() !== 200) {
+    return { success: false, error: "CAPTCHA verification failed. Please try again." };
+  }
+
+  var verification = JSON.parse(response.getContentText());
+  return verification.success === true &&
+    verification.action === expectedAction &&
+    verification.hostname === "msmionline.org"
+    ? { success: true, error: "" }
+    : { success: false, error: "CAPTCHA verification failed. Please refresh the page and try again." };
 }
