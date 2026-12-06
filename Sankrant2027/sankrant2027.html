@@ -262,7 +262,7 @@ sankrantForm.addEventListener('submit', function(e) {
             const emailNotice = data.emailSent
                 ? 'A confirmation email has been sent.'
                 : 'Your registration was saved, but the confirmation email could not be sent.';
-            feedback.innerHTML = '<div class="rounded-3 border border-success-subtle bg-success-subtle p-4"><div class="display-6 mb-2" aria-hidden="true">✓</div><h4 class="fw-bold text-success mb-3">Registration Successful!</h4><p class="mb-0 text-dark">Your registration has been saved.</p><p class="mb-0 text-dark">' + emailNotice + '</p></div>';
+            feedback.innerHTML = '<div class="rounded-3 border border-success-subtle bg-success-subtle p-4"><div class="display-6 mb-2" aria-hidden="true">✓</div><h4 class="fw-bold text-success mb-3">Registration Successful!</h4><p class="mb-0 text-dark">We look forward to seeing you at the event!</p><p class="mb-0 text-dark">' + emailNotice + '</p></div>';
         } else {
             form.style.opacity = '1';
             form.style.pointerEvents = 'auto';

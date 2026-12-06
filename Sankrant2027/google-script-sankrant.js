@@ -134,8 +134,9 @@ function buildConfirmationTextEmail(contactName, phone, women, kids, borenahaan,
     "Phone Number: " + phone + "\n" +
     participationDetails + "\n\n" +
     " While the ladies and kids enjoy the celebrations,accompanying dads are welcome to relax and socialize in the East Meeting Room during the event.\n\n" +
-    "Sponsor inquiries: msmi.indianapolis@gmail.com\n" +
-    "Monica Ghag: (406) 916-9298\n\n" +
+    "For sponsorship inquiries, contact either:\n" +
+    "- msmi.indianapolis@gmail.com\n" +
+    "- Monica Ghag: (406) 916-9298\n\n" +
     "Regards,\nMSMI Committee";
 }
 
@@ -179,14 +180,22 @@ function buildConfirmationEmail(contactName, phone, women, kids, borenahaan, par
     "</ul>" +
     "<p>Regards,<br><span style='font-style:italic;color:#555;'>MSMI Committee</span></p>" +
     "<p style='margin-top:24px;padding:14px;background-color:#FFF3B0;border:1px solid #FFD111;border-radius:8px;text-align:center;color:#B23B00;font-size:18px;font-weight:bold;'>तिळगुळ घ्या, गोड गोड बोला!</p>" +
+    "<div style='margin:16px 0;text-align:center;'>" +
+    "<p style='margin:0 0 8px;font-weight:bold;'>Gold Sponsor</p>" +
+    "<img src='https://msmionline.org/wp-content/uploads/2026/10/Fusion2026-768x768.jpg' alt='Gold Sponsor' width='120' style='display:block;width:120px;height:auto;margin:0 auto;border:0;' />" +
+    "</div>" +
     "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='max-width:600px;margin:16px auto 0 auto;font-family:Arial,Helvetica,sans-serif;border-collapse:separate;border-spacing:0;'>" +
     "<tr><td style='background-color:#5c1926;color:#ffd166;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;padding:8px 20px;border-radius:6px 6px 0 0;border-bottom:3px solid #d97706;'>✨ Partner With MSMI</td></tr>" +
     "<tr><td style='background-color:#fff8f0;border:1px solid #f2c99b;border-top:none;border-radius:0 0 6px 6px;padding:18px 20px;'>" +
     "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0'>" +
     "<tr><td style='font-size:17px;font-weight:bold;color:#5c1926;padding-bottom:6px;'>Promote Your Business with MSMI!</td></tr>" +
     "<tr><td style='font-size:14px;line-height:1.5;color:#333333;padding-bottom:12px;'>MSMI is actively welcoming new sponsors and business partners for our upcoming events.</td></tr>" +
-    "<tr><td style='font-size:14px;line-height:22px;'><span style='color:#b45309;'>&#9993;</span> <a href='mailto:msmi.indianapolis@gmail.com?subject=MSMI%20Sponsorship%20Inquiry' style='color:#b45309;font-weight:bold;text-decoration:underline;'>Contact us at msmi.indianapolis@gmail.com</a></td></tr>" +
-    "<tr><td style='font-size:14px;line-height:22px;'><span style='color:#b45309;'>&#9742;</span> <strong>Monica Ghag</strong> - <a href='tel:+14069169298' style='color:#b45309;font-weight:bold;text-decoration:underline;'>(406) 916-9298</a></td></tr>" +
+    "<tr><td style='font-size:14px;line-height:1.5;color:#333333;padding-bottom:6px;'>For sponsorship inquiries, contact either:</td></tr>" +
+    "<tr><td style='font-size:14px;line-height:1.5;color:#333333;'>" +
+    "<ul style='margin:0;padding-left:20px;'>" +
+    "<li><a href='mailto:msmi.indianapolis@gmail.com?subject=MSMI%20Sponsorship%20Inquiry' style='color:#b45309;font-weight:bold;text-decoration:underline;'>msmi.indianapolis@gmail.com</a></li>" +
+    "<li><strong>Monica Ghag</strong> - <a href='tel:+14069169298' style='color:#b45309;font-weight:bold;text-decoration:underline;'>(406) 916-9298</a></li>" +
+    "</ul></td></tr>" +
     "</table></td></tr></table>" +
     "</div>";
 }
