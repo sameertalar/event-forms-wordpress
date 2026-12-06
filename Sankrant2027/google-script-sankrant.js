@@ -203,3 +203,7 @@ function verifyTurnstileToken(token, expectedAction) {
     ? { success: true, error: "" }
     : { success: false, error: "CAPTCHA verification failed. Please refresh the page and try again." };
 }
+
+function authorizeUrlFetch() {
+  UrlFetchApp.fetch("https://www.google.com");
+}
