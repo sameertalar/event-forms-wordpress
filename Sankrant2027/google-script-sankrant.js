@@ -181,8 +181,8 @@ function buildConfirmationEmail(contactName, phone, women, kids, borenahaan, par
     "<p>Regards,<br><span style='font-style:italic;color:#555;'>MSMI Committee</span></p>" +
     "<p style='margin-top:24px;padding:14px;background-color:#FFF3B0;border:1px solid #FFD111;border-radius:8px;text-align:center;color:#B23B00;font-size:18px;font-weight:bold;'>तिळगुळ घ्या, गोड गोड बोला!</p>" +
     "<div style='margin:16px 0;text-align:center;'>" +
-    "<p style='margin:0 0 8px;font-weight:bold;'>Gold Sponsor</p>" +
-    "<img src='https://msmionline.org/wp-content/uploads/2026/10/Fusion2026-768x768.jpg' alt='Gold Sponsor' width='120' style='display:block;width:120px;height:auto;margin:0 auto;border:0;' />" +
+    "<p style='margin:0 0 8px;font-weight:bold;'>Diamond Sponsor</p>" +
+    "<img src='https://msmionline.org/wp-content/uploads/2026/10/Fusion2026-768x768.jpg' alt='Diamond Sponsor Fusion9' width='120' style='display:block;width:120px;height:auto;margin:0 auto;border:0;' />" +
     "</div>" +
     "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='max-width:600px;margin:16px auto 0 auto;font-family:Arial,Helvetica,sans-serif;border-collapse:separate;border-spacing:0;'>" +
     "<tr><td style='background-color:#5c1926;color:#ffd166;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;padding:8px 20px;border-radius:6px 6px 0 0;border-bottom:3px solid #d97706;'>✨ Partner With MSMI</td></tr>" +

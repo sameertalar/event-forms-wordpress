@@ -153,8 +153,8 @@ function doPost(e) {
                      "<p>Regards,<br>" +
                      "<span style='font-style: italic; color: #555555;'>MSMI Committee 2027</span></p>" +
                      "<div style='margin:16px 0;text-align:center;'>" +
-                     "<p style='margin:0 0 8px;font-weight:bold;'>Gold Sponsor</p>" +
-                     "<img src='https://msmionline.org/wp-content/uploads/2026/10/Fusion2026-768x768.jpg' alt='Gold Sponsor' width='120' style='display:block;width:120px;height:auto;margin:0 auto;border:0;' />" +
+                     "<p style='margin:0 0 8px;font-weight:bold;'>Diamond Sponsor</p>" +
+                     "<img src='https://msmionline.org/wp-content/uploads/2026/10/Fusion2026-768x768.jpg' alt='Diamond Sponsor' width='120' style='display:block;width:120px;height:auto;margin:0 auto;border:0;' />" +
                      "</div>" +
                      "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='max-width:600px;margin:16px auto 0 auto;font-family:Arial,Helvetica,sans-serif;border-collapse:separate;border-spacing:0;'>" +
                      "<tr><td style='background-color:#5c1926;color:#ffd166;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;padding:8px 20px;border-radius:6px 6px 0 0;border-bottom:3px solid #d97706;'>✨ Partner With MSMI</td></tr>" +
